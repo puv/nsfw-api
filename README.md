@@ -72,7 +72,7 @@ TOPK=100
 IOU_THRESHOLD=0.5
 SCORE_THRESHOLD=0.3
 ADULT_WEIGHT=2.5
-HTTP_PROXY=  # Optional: set if behind a proxy
+HTTP_PROXY=  # Optional
 ```
 
 ## Usage
@@ -114,8 +114,6 @@ Analyze an image from a URL for NSFW content.
 
 **Headers:**
 ```
-X-API-Key: your-api-key
-# or
 Authorization: Bearer your-api-key
 ```
 
@@ -167,7 +165,7 @@ Authorization: Bearer your-api-key
 Using curl:
 ```bash
 curl -X POST http://localhost:3000/detect \
-  -H "X-API-Key: your-api-key" \
+  -H "Authorization: Bearer your-api-key" \
   -H "Content-Type: application/json" \
   -d '{"url": "https://example.com/image.jpg"}'
 ```
@@ -177,7 +175,7 @@ Using JavaScript:
 const response = await fetch('http://localhost:3000/detect', {
   method: 'POST',
   headers: {
-    'X-API-Key': 'your-api-key',
+    'Authorization': 'Bearer your-api-key',
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
