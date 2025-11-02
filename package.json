@@ -1,0 +1,40 @@
+{
+  "name": "nsfw-api",
+  "version": "1.0.0",
+  "description": "Self-hosted NSFW detection API powered by NudeNet",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "nsfw",
+    "content-detection",
+    "image-detection",
+    "onnx",
+    "yolov8",
+    "api",
+    "computer-vision",
+    "machine-learning"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/puv/nsfw-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/puv/nsfw-api/issues"
+  },
+  "homepage": "https://github.com/puv/nsfw-api#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "5.1.0",
+    "https-proxy-agent": "^7.0.6",
+    "node-fetch": "3.3.2",
+    "onnxruntime-node": "1.19.0",
+    "sharp": "0.34.4"
+  }
+}

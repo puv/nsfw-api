@@ -1,0 +1,33 @@
+{
+    "models": {
+        "source": "https://github.com/notAI-tech/NudeNet",
+        "files": [
+            {
+                "name": "320n.onnx",
+                "description": "YOLOv8 nano model (320x320)",
+                "size": "~12 MB",
+                "url": "https://github.com/notAI-tech/NudeNet/releases/download/v3.4-weights/320n.onnx"
+            },
+            {
+                "name": "640m.onnx",
+                "description": "YOLOv8 medium model (640x640)",
+                "size": "~99 MB",
+                "url": "https://github.com/notAI-tech/NudeNet/releases/download/v3.4-weights/640m.onnx"
+            },
+            {
+                "name": "nms.onnx",
+                "description": "Non-Maximum Suppression model for YOLOv8",
+                "size": "~1 KB",
+                "url": "https://nudenet.notai.tech/model/nms-yolov8.onnx",
+                "source": "NudeNet"
+            }
+        ]
+    },
+    "defaults": {
+        "port": 3000,
+        "topk": 100,
+        "iou_threshold": 0.5,
+        "score_threshold": 0.3,
+        "adult_weight": 2.5
+    }
+}
