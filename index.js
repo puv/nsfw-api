@@ -8,7 +8,7 @@ const app = express();
 app.use(express.json());
 
 // --- Validate required environment variables ---
-const requiredEnvVars = ['PORT', 'TOPK', 'IOU_THRESHOLD', 'SCORE_THRESHOLD', 'ADULT_WEIGHT', 'API_KEY'];
+const requiredEnvVars = ['PORT', 'TOPK', 'IOU_THRESHOLD', 'SCORE_THRESHOLD', 'ADULT_WEIGHT'];
 const missingEnvVars = requiredEnvVars.filter(varName => !process.env[varName]);
 
 if (missingEnvVars.length > 0) {
@@ -17,8 +17,21 @@ if (missingEnvVars.length > 0) {
 	process.exit(1);
 }
 
+// --- Check if API key is configured ---
+const isApiKeyEnabled = !!process.env.API_KEY;
+if (isApiKeyEnabled) {
+	console.log('🔐 API key authentication enabled');
+} else {
+	console.log('⚠️  API key authentication disabled - endpoint is publicly accessible');
+}
+
 // --- API Key authentication middleware ---
 const authenticateAPIKey = (req, res, next) => {
+	// Skip authentication if API key is not configured
+	if (!process.env.API_KEY) {
+		return next();
+	}
+
 	const apiKey = req.headers['authorization']?.replace('Bearer ', '');
 
 	if (!apiKey) {

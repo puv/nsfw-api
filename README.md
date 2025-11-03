@@ -4,7 +4,7 @@ A self-hosted NSFW (Not Safe For Work) content detection API powered by ONNX Run
 
 ## Features
 
-- 🔒 **API Key Authentication** - Secure your endpoint with custom API keys
+- 🔒 **Optional API Key Authentication** - Secure your endpoint with custom API keys (optional)
 - 🎯 **Dual Model Support** - Automatically selects between 320n (fast) and 640m (accurate) models based on image size
 - 💾 **Result Caching** - MD5-based caching prevents redundant processing
 - 🌐 **Proxy Support** - Built-in HTTP proxy configuration for restricted networks
@@ -59,7 +59,7 @@ cd ..
 cp .env.example .env
 ```
 
-5. Generate a secure API key:
+5. (Optional) Generate a secure API key for authentication:
 ```bash
 openssl rand -hex 32
 ```
@@ -67,13 +67,15 @@ openssl rand -hex 32
 6. Edit `.env` and set your configuration:
 ```env
 PORT=3000
-API_KEY=your-generated-api-key-here
+API_KEY=your-generated-api-key-here  # Optional - leave empty or omit to disable authentication
 TOPK=100
 IOU_THRESHOLD=0.5
 SCORE_THRESHOLD=0.3
 ADULT_WEIGHT=2.5
 HTTP_PROXY=  # Optional
 ```
+
+**Note:** If `API_KEY` is not set or left empty, the `/detect` endpoint will be publicly accessible without authentication.
 
 ## Usage
 
@@ -109,10 +111,10 @@ Check if the service is running and models are loaded.
 }
 ```
 
-#### `POST /detect` - Analyze Image (Protected)
+#### `POST /detect` - Analyze Image
 Analyze an image from a URL for NSFW content.
 
-**Headers:**
+**Headers (only required if API_KEY is set):**
 ```
 Authorization: Bearer your-api-key
 ```
