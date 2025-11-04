@@ -13,10 +13,52 @@ A self-hosted NSFW (Not Safe For Work) content detection API powered by ONNX Run
 
 ## Prerequisites
 
+### Docker (Recommended)
+- Docker and Docker Compose
+
+### Manual Installation
 - Node.js 18.x or higher
 - pnpm (recommended) or npm
 
 ## Installation
+
+### Option 1: Docker (Zero Setup - Recommended)
+
+The easiest way to run the API is using Docker. Everything is handled automatically including pnpm installation, model downloads, and dependency setup.
+
+1. Clone the repository:
+```bash
+git clone https://github.com/puv/nsfw-api.git
+cd nsfw-api
+```
+
+2. Run with Docker Compose:
+```bash
+docker-compose up -d
+```
+
+That's it! The API will be available at `http://localhost:3000`.
+
+To view logs:
+```bash
+docker-compose logs -f
+```
+
+To stop the service:
+```bash
+docker-compose down
+```
+
+**Configure via docker-compose.yml:**
+Edit `docker-compose.yml` to set environment variables like `API_KEY`, `PORT`, etc.
+
+**Or run with Docker directly:**
+```bash
+docker build -t nsfw-api .
+docker run -p 3000:3000 nsfw-api
+```
+
+### Option 2: Manual Installation
 
 1. Clone the repository:
 ```bash
@@ -196,7 +238,7 @@ console.log(result);
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `PORT` | Yes | 3000 | Port number for the API server |
-| `API_KEY` | Yes | - | API key for authentication |
+| `API_KEY` | No | - | API key for authentication (if not set, endpoint is public) |
 | `TOPK` | Yes | 100 | Maximum number of detections to process |
 | `IOU_THRESHOLD` | Yes | 0.5 | Intersection over Union threshold for NMS (0-1) |
 | `SCORE_THRESHOLD` | Yes | 0.3 | Minimum confidence score for detections (0-1) |
@@ -255,6 +297,33 @@ This project currently doesn't include automated tests. Consider adding:
 - Model accuracy validation
 
 ## Deployment
+
+### Docker Deployment (Recommended)
+
+The easiest way to deploy is using Docker:
+
+```bash
+# Build the image
+docker build -t nsfw-api .
+
+# Run the container
+docker run -d \
+  --name nsfw-api \
+  -p 3000:3000 \
+  -e API_KEY=your-secure-key \
+  -v $(pwd)/cache:/app/cache \
+  --restart unless-stopped \
+  nsfw-api
+```
+
+Or use Docker Compose for persistent configuration:
+
+```bash
+# Edit docker-compose.yml with your settings
+docker-compose up -d
+```
+
+### Manual Deployment
 
 1. Ensure Node.js 18+ is installed on the server
 2. Clone repository and install dependencies
