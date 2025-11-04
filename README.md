@@ -2,6 +2,41 @@
 
 A self-hosted NSFW (Not Safe For Work) content detection API powered by ONNX Runtime and YOLOv8 models. This service analyzes images from URLs and provides detailed detection results with confidence scores.
 
+## Table of Contents
+
+- [NSFW Detection API](#nsfw-detection-api)
+  - [Table of Contents](#table-of-contents)
+  - [Features](#features)
+  - [Prerequisites](#prerequisites)
+    - [Docker (Recommended)](#docker-recommended)
+    - [Manual Installation](#manual-installation)
+  - [Installation](#installation)
+    - [Option 1: Docker (Zero Setup - Recommended)](#option-1-docker-zero-setup---recommended)
+    - [Option 2: Manual Installation](#option-2-manual-installation)
+  - [Usage](#usage)
+    - [Start the server:](#start-the-server)
+    - [API Endpoints](#api-endpoints)
+      - [`GET /` - Service Status](#get----service-status)
+      - [`POST /detect` - Analyze Image](#post-detect---analyze-image)
+    - [Example Request](#example-request)
+  - [Configuration](#configuration)
+    - [Environment Variables](#environment-variables)
+    - [Model Selection](#model-selection)
+  - [Project Structure](#project-structure)
+  - [Caching](#caching)
+  - [Development](#development)
+    - [Running in Development](#running-in-development)
+  - [Deployment](#deployment)
+    - [Docker Deployment (Recommended)](#docker-deployment-recommended)
+    - [Manual Deployment](#manual-deployment)
+  - [Credits](#credits)
+  - [Troubleshooting](#troubleshooting)
+    - [Models not loading](#models-not-loading)
+    - [Authentication errors](#authentication-errors)
+    - [Proxy issues](#proxy-issues)
+  - [Contributing](#contributing)
+  - [Support](#support)
+
 ## Features
 
 - 🔒 **Optional API Key Authentication** - Secure your endpoint with custom API keys (optional)
@@ -235,15 +270,15 @@ console.log(result);
 
 ### Environment Variables
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `PORT` | Yes | 3000 | Port number for the API server |
-| `API_KEY` | No | - | API key for authentication (if not set, endpoint is public) |
-| `TOPK` | Yes | 100 | Maximum number of detections to process |
-| `IOU_THRESHOLD` | Yes | 0.5 | Intersection over Union threshold for NMS (0-1) |
-| `SCORE_THRESHOLD` | Yes | 0.3 | Minimum confidence score for detections (0-1) |
-| `ADULT_WEIGHT` | Yes | 2.5 | Score multiplier for adult content categories |
-| `HTTP_PROXY` | No | - | HTTP proxy URL (format: `http://host:port`) |
+| Variable          | Required | Default | Description                                                 |
+| ----------------- | -------- | ------- | ----------------------------------------------------------- |
+| `PORT`            | Yes      | 3000    | Port number for the API server                              |
+| `API_KEY`         | No       | -       | API key for authentication (if not set, endpoint is public) |
+| `TOPK`            | Yes      | 100     | Maximum number of detections to process                     |
+| `IOU_THRESHOLD`   | Yes      | 0.5     | Intersection over Union threshold for NMS (0-1)             |
+| `SCORE_THRESHOLD` | Yes      | 0.3     | Minimum confidence score for detections (0-1)               |
+| `ADULT_WEIGHT`    | Yes      | 2.5     | Score multiplier for adult content categories               |
+| `HTTP_PROXY`      | No       | -       | HTTP proxy URL (format: `http://host:port`)                 |
 
 ### Model Selection
 
@@ -276,25 +311,12 @@ nsfw-api/
 
 Detection results are cached based on MD5 hash of the input image. Cached results are stored in `scan/` directory and are automatically reused for identical images, improving performance and reducing redundant processing.
 
-## Security
-
-- **API Key Authentication**: All detection endpoints require a valid API key
-- **Environment Variables**: Sensitive configuration stored in `.env` (excluded from git)
-- **Input Validation**: URLs and content types are validated before processing
-- **Rate Limiting**: Consider adding rate limiting in production (not included)
-
 ## Development
 
 ### Running in Development
 ```bash
 pnpm start
 ```
-
-### Adding Tests
-This project currently doesn't include automated tests. Consider adding:
-- Unit tests for detection logic
-- Integration tests for API endpoints
-- Model accuracy validation
 
 ## Deployment
 
